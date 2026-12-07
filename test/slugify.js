@@ -101,6 +101,12 @@ describe('slugify', () => {
     }
   })
 
+  it('preserves the base vowels of tone-marked pinyin', () => {
+    t.equal(slugify('Shànghǎi Lǚshùn'), 'Shanghai-Lushun')
+    t.equal(slugify('Ǎǎ Ǐǐ Ǒǒ Ǔǔ'), 'Aa-Ii-Oo-Uu')
+    t.equal(slugify('Ǖǖ Ǘǘ Ǚǚ Ǜǜ'), 'Uu-Uu-Uu-Uu')
+  })
+
   it('replace greek chars', () => {
     var charMap = {
       'α': 'a', 'β': 'b', 'γ': 'g', 'δ': 'd', 'ε': 'e', 'ζ': 'z', 'η': 'h', 'θ': '8',
