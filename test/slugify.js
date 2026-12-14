@@ -46,6 +46,12 @@ describe('slugify', () => {
     t.equal(slugify('foo bar baz', {replacement: '_'}), 'foo_bar_baz')
   })
 
+  it('options.replacement - dollar patterns are literal', () => {
+    t.equal(slugify('foo bar', {replacement: '$&'}), 'foo$&bar')
+    t.equal(slugify('foo bar', {replacement: '$$'}), 'foo$$bar')
+    t.equal(slugify('foo bar baz', {replacement: "$'"}), "foo$'bar$'baz")
+  })
+
   it('options.replacement - empty string', () => {
     t.equal(slugify('foo bar baz', {replacement: ''}), 'foobarbaz')
   })
