@@ -61,6 +61,10 @@ describe('slugify', () => {
     t.equal(slugify('1952--'), '1952')
   })
 
+  it('options.preserveReplacement does not change strict behavior', () => {
+    t.equal(slugify('foo-bar', {strict: true, preserveReplacement: true}), slugify('foo-bar', {strict: true}))
+  })
+
   it('options.remove', () => {
     t.equal(slugify(
       'foo *+~.() bar \'"!:@ baz',
