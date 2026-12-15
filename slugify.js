@@ -36,7 +36,7 @@
         var appendChar = locale[ch];
         if (appendChar === undefined) appendChar = charMap[ch];
         if (appendChar === undefined) appendChar = ch;
-        if (appendChar === replacement) appendChar = ' ';
+        if (appendChar === replacement && (options.strict || !options.preserveReplacement)) appendChar = ' ';
         return result + appendChar
           // remove not allowed characters
           .replace(options.remove || /[^\w\s$*_+~.()'"!\-:@]+/g, '')
