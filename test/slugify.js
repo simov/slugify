@@ -286,3 +286,16 @@ describe('slugify', () => {
     slugify = require('../')
   })
 })
+
+describe('slugify Bengali (Bangla)', () => {
+  it('transliterates Bengali text instead of dropping it', () => {
+    t.equal(slugify('বাংলা ভাষা পরীক্ষা'), 'bangla-bhasha-porikkha')
+    t.equal(slugify('বাংলাদেশ'), 'bangladesh')
+    t.equal(slugify('ঢাকা ফরিদপুর'), 'dhaka-foridpur')
+    t.equal(slugify('আমি কেমন আছেন'), 'ami-kemon-achhen')
+    t.equal(slugify('ভালোবাসা'), 'bhalobasa')
+    t.equal(slugify('কর্ম জন্য বাক্য'), 'kormo-jonno-bakko')
+    t.equal(slugify('সংবাদ ২০২৬'), 'songbad-2026')
+    t.equal(slugify('বাংলা ভাষা পরীক্ষা', {lower: true, strict: true}), 'bangla-bhasha-porikkha')
+  })
+})
