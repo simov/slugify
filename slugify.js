@@ -24,7 +24,15 @@
       ? {replacement: options}
       : options || {}
 
-    var locale = locales[options.locale] || {}
+    // Accept full locale tags (e.g. 'de-DE', 'pt_BR') and any case,
+    // resolving them to the language subtag used as the locales key.
+    var locale = {}
+    if (typeof options.locale === 'string') {
+      var language = options.locale.toLowerCase().split(/[-_]/)[0]
+      if (Object.prototype.hasOwnProperty.call(locales, language)) {
+        locale = locales[language]
+      }
+    }
 
     var replacement = options.replacement === undefined ? '-' : options.replacement
 
