@@ -143,6 +143,20 @@ describe('locale', () => {
     )
   })
 
+  it('locale tags with region or uppercase resolve to the language', () => {
+    t.equal(slugify('Ä ä Ö ö Ü ü', {locale: 'de-DE'}),
+      'AE-ae-OE-oe-UE-ue'
+    )
+
+    t.equal(slugify('Ä ä Ö ö Ü ü', {locale: 'DE'}),
+      'AE-ae-OE-oe-UE-ue'
+    )
+
+    t.equal(slugify('&', {locale: 'pt_BR'}),
+      'e'
+    )
+  })
+
   it('sv - Swedish', () => {
     var alphabet =
       '& Å Ä Ö å ä ö'
