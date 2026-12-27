@@ -52,10 +52,23 @@ describe('locale', () => {
       'ა, ბ, გ, დ, ე, ვ, ზ, თ, ი, კ, ლ, ' +
       'მ, ნ, ო, პ, ჟ, რ, ს, ტ, უ, ფ, ქ, ' +
       'ღ, ყ, შ, ჩ, ც, ძ, წ, ჭ, ხ, ჯ, ჰ'
+    var mtavruli =
+      'Ა, Ბ, Გ, Დ, Ე, Ვ, Ზ, Თ, Ი, Კ, Ლ, ' +
+      'Მ, Ნ, Ო, Პ, Ჟ, Რ, Ს, Ტ, Უ, Ფ, Ქ, ' +
+      'Ღ, Ყ, Შ, Ჩ, Ც, Ძ, Წ, Ჭ, Ხ, Ჯ, Ჰ'
+    var expected = 'a-b-g-d-e-v-z-t-i-k-l-m-n-o-p-zh-r-s-t-u-f-k-gh-q-sh-ch-ts-dz-ts-ch-kh-j-h'
 
-    t.equal(slugify(alphabet),
-      'a-b-g-d-e-v-z-t-i-k-l-m-n-o-p-zh-r-s-t-u-f-k-gh-q-sh-ch-ts-dz-ts-ch-kh-j-h'
-    )
+    t.equal(slugify(alphabet), expected)
+    t.equal(slugify(mtavruli), expected.toUpperCase())
+    t.equal(slugify(mtavruli, {lower: true}), expected)
+  })
+
+  it('ka - georgian mtavruli', () => {
+    var text = 'ᲨᲐᲕᲘ ᲖᲦᲕᲐ'
+
+    t.equal(slugify(text), 'SHAVI-ZGHVA')
+    t.equal(slugify(text, {lower: true}), 'shavi-zghva')
+    t.equal(slugify('Თბილისი'), 'Tbilisi')
   })
 
   it('kk - kazakh cyrillic', () => {
