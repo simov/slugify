@@ -30,6 +30,16 @@
 
     var trim = options.trim === undefined ? true : options.trim
 
+    // `remove` may be a single character or a RegExp; either way it must
+    // match globally, or only the first match inside a multi-character
+    // transliteration (e.g. '∞' -> 'infinity') would be removed
+    var remove = options.remove
+    if (typeof remove === 'string' && remove !== '') {
+      remove = new RegExp(remove.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'g')
+    } else if (remove instanceof RegExp && !remove.global) {
+      remove = new RegExp(remove.source, remove.flags + 'g')
+    }
+
     var slug = string.normalize().split('')
       // replace characters based on charMap
       .reduce(function (result, ch) {
@@ -39,7 +49,7 @@
         if (appendChar === replacement) appendChar = ' ';
         return result + appendChar
           // remove not allowed characters
-          .replace(options.remove || /[^\w\s$*_+~.()'"!\-:@]+/g, '')
+          .replace(remove || /[^\w\s$*_+~.()'"!\-:@]+/g, '')
       }, '');
 
     if (options.strict) {
