@@ -64,6 +64,18 @@ describe('slugify', () => {
     ), 'foo-bar-bar-foo-foo-bar')
   })
 
+  it('options.remove as a string removes every occurrence', () => {
+    // '∞' transliterates to 'infinity', which contains 'i' twice
+    t.equal(slugify('∞', {remove: 'i'}), 'nfnty')
+    t.equal(slugify('foo bar', {remove: 'o'}), 'f-bar')
+    // a string is a literal character, not a pattern
+    t.equal(slugify('a.b.c', {remove: '.'}), 'abc')
+  })
+
+  it('options.remove regex without g flag removes every occurrence', () => {
+    t.equal(slugify('∞', {remove: /i/}), 'nfnty')
+  })
+
   it('options.lower', () => {
     t.equal(slugify('Foo bAr baZ', {lower: true}), 'foo-bar-baz')
   })
