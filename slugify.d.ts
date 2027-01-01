@@ -13,7 +13,7 @@ declare function slugify(
   options?:
     | {
         replacement?: string;
-        remove?: RegExp;
+        remove?: RegExp | string;
         lower?: boolean;
         strict?: boolean;
         locale?: string;
